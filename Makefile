@@ -7,10 +7,10 @@ DEP      = $(OBJ:.o=.d)
 BIN      = ssg
 
 POSTS   ?= posts
-OUT     ?= dist
+OUT     ?= docs
 ASSETS  ?= assets
 
-.PHONY: all build serve clean
+.PHONY: all build serve clean distclean
 
 all: $(BIN)
 
@@ -31,6 +31,9 @@ build: $(BIN)
 serve: build
 	cd $(OUT) && python3 -m http.server 8000
 
+# The generated site is committed, so `clean` leaves it alone.
 clean:
 	rm -f $(OBJ) $(DEP) $(BIN)
+
+distclean: clean
 	rm -rf $(OUT)

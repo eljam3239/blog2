@@ -1,4 +1,5 @@
 todo.txt
+# Scratch builds only. The published site is docs/, which IS committed.
 dist/
 ssg
 *.o

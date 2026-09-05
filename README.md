@@ -6,31 +6,33 @@ markdown files from `posts/` and writes a complete, plain HTML site to `dist/`.
 ## Build and run
 
 ```sh
-make build          # compile ./ssg and generate dist/
-make serve          # generate, then serve dist/ at http://localhost:8000
-make clean          # remove objects, the binary and dist/
+make build          # compile ./ssg and generate docs/
+make serve          # generate, then serve docs/ at http://localhost:8000
+make clean          # remove objects and the binary
+make distclean      # also remove docs/
 ```
 
 Or drive the binary directly:
 
 ```sh
-./ssg -i posts -o dist -a assets
+./ssg -i posts -o docs -a assets
 ```
 
 | flag | meaning | default |
 |------|---------|---------|
 | `-i` | directory of markdown posts | `posts` |
-| `-o` | output directory | `dist` |
+| `-o` | output directory | `docs` |
 | `-a` | directory copied verbatim into the output | `assets` |
 
 ## Output
 
 ```
-dist/
+docs/
 ├── index.html          home: tagline + "Posts" list of titles and dates
 ├── posts.html          the same list, with an excerpt under each title
-├── style.css           }  copied verbatim from assets/
-├── favicon.svg         }
+├── style.css           }
+├── favicon.svg         }  copied verbatim from assets/
+├── .nojekyll           }
 └── posts/<slug>.html   one page per markdown file
 ```
 
@@ -38,7 +40,23 @@ The site nav links to `posts.html`; the home page keeps its list compact so it
 stays scannable as posts accumulate.
 
 The slug is the markdown filename without its extension, so `posts/smolov.md`
-becomes `dist/posts/smolov.html`. Only `dist/` needs to be deployed.
+becomes `docs/posts/smolov.html`. `docs/` is committed, so `make build` before
+committing a new post.
+
+## Deploying to GitHub Pages
+
+`docs/` is the published site. In the repo's **Settings -> Pages**, set the
+source to **Deploy from a branch**, branch `main`, folder `/docs`. Every push
+that includes a rebuilt `docs/` goes live at:
+
+```
+https://eljam3239.github.io/blog2/
+```
+
+All generated links are relative, so the `/blog2/` subpath works as-is. Renaming
+the repo to `eljam3239.github.io` moves the site to the domain root with no code
+change. The empty `.nojekyll` file stops Pages from running the output through
+Jekyll.
 
 ## Frontmatter
 
@@ -86,6 +104,7 @@ block that runs to the next blank line.
 | `src/main.c` | directory walk, ordering, output |
 | `assets/style.css` | the whole stylesheet, light and dark |
 | `assets/favicon.svg` | the `:wq` mark, also used as the home page sign-off |
+| `assets/.nojekyll` | keeps GitHub Pages from running Jekyll on the output |
 
 Every regular file in `assets/` is copied into the output root, so dropping in
 an image or a `robots.txt` needs no code change.

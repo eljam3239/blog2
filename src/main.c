@@ -70,7 +70,9 @@ static int copy_assets(const char *assets_dir, const char *out_dir)
 		char src[4096], dst[4096];
 		struct stat st;
 
-		if (ent->d_name[0] == '.')
+		/* Dotfiles are copied (Pages needs .nojekyll); junk is not. */
+		if (strcmp(ent->d_name, ".") == 0 || strcmp(ent->d_name, "..") == 0 ||
+		    strcmp(ent->d_name, ".DS_Store") == 0)
 			continue;
 
 		snprintf(src, sizeof src, "%s/%s", assets_dir, ent->d_name);
