@@ -1,0 +1,5 @@
+todo.txt
+dist/
+ssg
+*.o
+.DS_Store
