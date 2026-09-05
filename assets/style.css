@@ -58,8 +58,26 @@ main,
 
 .site-nav {
 	display: flex;
-	gap: 1.25rem;
+	align-items: center;
+	gap: 1.1rem;
 }
+
+.nav-icons {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding-left: 0.9rem;
+	border-left: 1px solid var(--rule);
+}
+
+.icon-link {
+	display: flex;
+	color: var(--muted);
+}
+
+.icon-link:hover { color: var(--link); }
+
+.icon-link svg { display: block; }
 
 .site-nav a {
 	font-size: 0.82rem;

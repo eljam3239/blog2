@@ -60,7 +60,8 @@ excerpt: "A brutal three week bench program, and what it cost me."
 Unrecognised keys are ignored, so leftovers like `layout:` and `tags:` are
 harmless. Tagging is not implemented yet.
 
-Site name, tagline and author live in `src/config.h`.
+Site name, tagline, author and the profile links in the nav all live in
+`src/config.h`. Setting a profile URL to `""` hides that icon.
 
 ## Supported markdown
 

@@ -1,7 +1,9 @@
 CC      ?= cc
 CFLAGS  ?= -std=c11 -Wall -Wextra -Wpedantic -O2
+DEPFLAGS = -MMD -MP
 SRC      = $(wildcard src/*.c)
 OBJ      = $(SRC:.c=.o)
+DEP      = $(OBJ:.o=.d)
 BIN      = ssg
 
 POSTS   ?= posts
@@ -16,7 +18,10 @@ $(BIN): $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $(OBJ)
 
 src/%.o: src/%.c
-	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c -o $@ $<
+
+# Rebuild an object when any header it includes changes.
+-include $(DEP)
 
 # Regenerate the site into $(OUT).
 build: $(BIN)
@@ -27,5 +32,5 @@ serve: build
 	cd $(OUT) && python3 -m http.server 8000
 
 clean:
-	rm -f $(OBJ) $(BIN)
+	rm -f $(OBJ) $(DEP) $(BIN)
 	rm -rf $(OUT)

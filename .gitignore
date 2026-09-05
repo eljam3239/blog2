@@ -2,4 +2,5 @@ todo.txt
 dist/
 ssg
 *.o
+*.d
 .DS_Store
