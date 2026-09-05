@@ -21,16 +21,21 @@ Or drive the binary directly:
 |------|---------|---------|
 | `-i` | directory of markdown posts | `posts` |
 | `-o` | output directory | `dist` |
-| `-a` | directory holding `style.css` | `assets` |
+| `-a` | directory copied verbatim into the output | `assets` |
 
 ## Output
 
 ```
 dist/
-├── index.html          post list, newest first
-├── style.css           copied verbatim from assets/
+├── index.html          home: tagline + "Posts" list of titles and dates
+├── posts.html          the same list, with an excerpt under each title
+├── style.css           }  copied verbatim from assets/
+├── favicon.svg         }
 └── posts/<slug>.html   one page per markdown file
 ```
+
+The site nav links to `posts.html`; the home page keeps its list compact so it
+stays scannable as posts accumulate.
 
 The slug is the markdown filename without its extension, so `posts/smolov.md`
 becomes `dist/posts/smolov.html`. Only `dist/` needs to be deployed.
@@ -79,3 +84,7 @@ block that runs to the next blank line.
 | `src/page.c` | the HTML document templates |
 | `src/main.c` | directory walk, ordering, output |
 | `assets/style.css` | the whole stylesheet, light and dark |
+| `assets/favicon.svg` | the `:wq` mark, also used as the home page sign-off |
+
+Every regular file in `assets/` is copied into the output root, so dropping in
+an image or a `robots.txt` needs no code change.

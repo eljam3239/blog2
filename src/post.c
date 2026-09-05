@@ -155,8 +155,8 @@ int post_cmp_newest(const void *a, const void *b)
 void post_date_human(Buf *out, const char *date)
 {
 	static const char *months[] = {
-		"January", "February", "March", "April", "May", "June",
-		"July", "August", "September", "October", "November", "December"
+		"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 	};
 	int y, m, d;
 

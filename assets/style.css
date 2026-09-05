@@ -38,10 +38,15 @@ main,
 }
 
 .site-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1.5rem;
 	padding: 2.5rem 0 2rem;
 }
 
-.site-title {
+.site-title,
+.site-nav a {
 	font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 	font-size: 0.95rem;
 	font-weight: 600;
@@ -51,7 +56,25 @@ main,
 	text-decoration: none;
 }
 
-.site-title:hover { color: var(--link); }
+.site-nav {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.site-nav a {
+	font-size: 0.82rem;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.site-title:hover,
+.site-nav a:hover { color: var(--link); }
+
+.site-nav a[aria-current="page"] {
+	color: var(--fg);
+	border-bottom: 2px solid var(--rule);
+	padding-bottom: 0.15rem;
+}
 
 a { color: var(--link); }
 
@@ -60,7 +83,49 @@ a { color: var(--link); }
 	margin: 0 0 2.5rem;
 }
 
-/* --- index ------------------------------------------------------- */
+.page-title {
+	font-size: 2rem;
+	line-height: 1.2;
+	margin: 0 0 2rem;
+}
+
+.section-title {
+	font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+	font-size: 0.82rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted);
+	margin: 0 0 0.5rem;
+}
+
+/* --- home: titles and dates only --------------------------------- */
+
+.post-index {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.post-index li {
+	padding: 0.85rem 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+.post-index .title {
+	display: block;
+	font-size: 1.05rem;
+}
+
+.post-index .title a { text-decoration: none; }
+.post-index .title a:hover { text-decoration: underline; }
+
+.post-index time {
+	display: block;
+	margin-top: 0.2rem;
+}
+
+/* --- posts page: titles, dates and excerpts ---------------------- */
 
 .post-list {
 	list-style: none;
@@ -76,11 +141,16 @@ a { color: var(--link); }
 .post-item h2 {
 	font-size: 1.35rem;
 	line-height: 1.3;
-	margin: 0.35rem 0 0.5rem;
+	margin: 0 0 0.3rem;
 }
 
 .post-item h2 a { text-decoration: none; }
 .post-item h2 a:hover { text-decoration: underline; }
+
+.post-item time {
+	display: block;
+	margin-bottom: 0.6rem;
+}
 
 .excerpt {
 	margin: 0;
@@ -183,4 +253,25 @@ pre code {
 	color: var(--muted);
 	font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 	font-size: 0.85rem;
+}
+
+.site-footer p { margin: 0 0 0.5rem; }
+.site-footer p:last-child { margin-bottom: 0; }
+
+/* The same mark as the favicon: a vim write-and-quit, with a block cursor. */
+.signoff {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 1rem;
+	letter-spacing: 0.02em;
+	color: var(--fg);
+}
+
+.signoff::after {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 0.15em;
+	background: var(--fg);
+	vertical-align: -0.18em;
 }

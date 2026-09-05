@@ -51,6 +51,44 @@ static int copy_file(const char *src, const char *dst)
 	return rc;
 }
 
+/* Copies every regular file in `assets_dir` into `out_dir`. Returns the number
+   copied, or -1 when the directory cannot be read. */
+static int copy_assets(const char *assets_dir, const char *out_dir)
+{
+	DIR *d;
+	struct dirent *ent;
+	int copied = 0;
+
+	d = opendir(assets_dir);
+	if (!d) {
+		fprintf(stderr, "ssg: warning: cannot open %s: %s\n",
+		        assets_dir, strerror(errno));
+		return -1;
+	}
+
+	while ((ent = readdir(d)) != NULL) {
+		char src[4096], dst[4096];
+		struct stat st;
+
+		if (ent->d_name[0] == '.')
+			continue;
+
+		snprintf(src, sizeof src, "%s/%s", assets_dir, ent->d_name);
+		if (stat(src, &st) != 0 || !S_ISREG(st.st_mode))
+			continue;
+
+		snprintf(dst, sizeof dst, "%s/%s", out_dir, ent->d_name);
+		if (copy_file(src, dst) != 0)
+			fprintf(stderr, "ssg: warning: cannot copy %s: %s\n",
+			        src, strerror(errno));
+		else
+			copied++;
+	}
+
+	closedir(d);
+	return copied;
+}
+
 /* Loads every *.md in `dir` into `posts`. Returns the count, or -1. */
 static int load_posts(const char *dir, Post *posts, size_t max)
 {
@@ -163,15 +201,15 @@ int main(int argc, char **argv)
 	if (write_page(&page, path) != 0)
 		rc = 1;
 
+	buf_reset(&page);
+	page_render_post_list(&page, posts, (size_t)count);
+	snprintf(path, sizeof path, "%s/posts.html", out_dir);
+	if (write_page(&page, path) != 0)
+		rc = 1;
+
 	buf_free(&page);
 
-	snprintf(path, sizeof path, "%s/style.css", assets_dir);
-	{
-		char dst[4096];
-		snprintf(dst, sizeof dst, "%s/style.css", out_dir);
-		if (copy_file(path, dst) != 0)
-			fprintf(stderr, "ssg: warning: no stylesheet at %s\n", path);
-	}
+	copy_assets(assets_dir, out_dir);
 
 	for (i = 0; i < count; i++)
 		post_free(&posts[i]);

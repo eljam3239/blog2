@@ -22,7 +22,7 @@ void post_free(Post *p);
 /* Newest first; posts without a date sort last. Suitable for qsort. */
 int post_cmp_newest(const void *a, const void *b);
 
-/* Appends "April 17, 2025" for "2025-04-17", or the raw string if it does not
+/* Appends "Apr 17, 2025" for "2025-04-17", or the raw string if it does not
    parse as an ISO date. */
 void post_date_human(Buf *out, const char *date);
 
